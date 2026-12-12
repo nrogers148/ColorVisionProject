@@ -5,32 +5,19 @@
 #include <cmath>
 #include <string>
 #include "colors.h"
+#include "functions.h"
 
 using namespace std;
 
-//function prototypes
-void intro (char);
-double RGBtoLinear (double);
-vector<double> lineartoCIE (linearColors);
-double angleFormula (vector<double>, vector<double>, double, double);
-int colorGather (int&, rgb&);
-int batchColorGather (int&, int&, rgb&);
-void goodMatch (linearColors, linearColors);
-void midMatch (linearColors, linearColors);
-void badMatch (linearColors, linearColors);
-double lightCheck (double, double, double);
-double lightCompare (double, double);
-void comparison (rgb, rgb, rgb,char);
-
-
+//after getting color blindness types, alter a variable to match the types calculation decimals and then pass those to the function
 
 int main () {
-  rgb userColor1;
-  rgb userColor2;
-  rgb userColor3;
-  rgb batchColor;
-  rgb batchColor2;
-  rgb batchColor3;
+  Colors userColor1;
+  Colors userColor2;
+  Colors userColor3;
+  Colors batchColor;
+  Colors batchColor2;
+  Colors batchColor3;
   string userFile;
   char blindType;
   char batchTestQuestion;
@@ -56,10 +43,10 @@ int main () {
 
   if (batchTestQuestion == 'a' || batchTestQuestion == 'A') {
     cout << "Please input 3 colors in RGB format on the lines below." << endl;
-    colorGather(count, userColor1);
-    colorGather(count, userColor2);
-    colorGather(count, userColor3);
-    comparison (userColor1, userColor2, userColor3, blindType);
+    Colors color1 = colorGather(count);
+    Colors color2 = colorGather(count);
+    Colors color3 = colorGather(count);
+    comparison (color1,color2,color3, blindType);
   }
 
   else if (batchTestQuestion == 'b' || batchTestQuestion == 'B') {
@@ -74,9 +61,17 @@ int main () {
     resultSetUp.close();
     
     while (!inputFile.eof()) {
-      inputFile >> batchColor.red >> batchColor.green >> batchColor.blue;
-      inputFile >> batchColor2.red >> batchColor2.green >> batchColor2.blue;
-      inputFile >> batchColor3.red >> batchColor3.green >> batchColor3.blue;
+      double r;
+      double g;
+      double b;
+      count++;
+
+      inputFile >> r >> g >> b;
+      batchColor = Colors(count,r,g,b);
+      inputFile >> r >> g >> b;
+      batchColor2 = Colors(count,r,g,b);
+      inputFile >> r >> g >> b;
+      batchColor3 = Colors(count,r,g,b);
       comparison (batchColor, batchColor2, batchColor3, blindType);
     }
   }

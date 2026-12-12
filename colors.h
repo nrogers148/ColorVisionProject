@@ -4,18 +4,41 @@
 
 using namespace std;
 
-struct rgb {
-  int colorNumber;
-  double red;
-  double blue;
-  double green;
-};
+/*You could make it an internal function and call it as part of the constructor
+That way you have the conversion happen automatically as soon as you create a color object*/
+class Colors {
+  private:
+  int id;
+  int red;
+  int green;
+  int blue;
 
-struct linearColors {
-  int colorNumber;
-  double red;
-  double blue;
-  double green;
+  void lineartoCIE ();
+  void conversionCalculations();
+  
+  public:
+  int userRed;
+  int userGreen;
+  int userBlue;
+  double colorX;
+  double colorY;
+
+  Colors();
+
+  Colors(int id,double red, double green, double blue);
+
+  int getID();
+  int getRed();
+  int getGreen();
+  int getBlue();
+  
+
+  void setRed(double red);
+  void setGreen(double green);
+  void setBlue(double blue);
+  void setID(int id);
+
+
 };
 
 #endif
