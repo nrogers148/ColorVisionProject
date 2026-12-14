@@ -23,14 +23,15 @@ int main () {
   char batchTestQuestion;
   int count = 0;
 
-  intro('y');
+  intro();
 
-  cout << "Now, which type of colorblindness would you like to check for?" << endl;
+  cout << "Which of these types of colorblindness would you like to check for?" << endl;
   cout << "A. Protanopia or B. Deuteranopia or C.Tritanopia" << endl;
-  cout << "(A/B/C): " << endl;
+  cout << "(A/B/C): ";
   cin >> blindType;
+  cout << endl;
 
-  while (blindType != 'A' && blindType != 'B' && blindType != 'C') {
+  while (blindType != 'A' && blindType != 'B' && blindType != 'C' && blindType != 'a' && blindType != 'b' && blindType != 'c' ) {
     cout << "Invalid entry. Please enter A, B, or C" << endl;
     cin >> blindType;
   }
@@ -38,8 +39,10 @@ int main () {
   //Color Gathering
   cout << "Moving on then, would you like to input one set of 3 colors or multiple?" << endl;
   cout << "A. One set   B. Many sets" << endl;
-  cout << "(A/B): " << endl;
+  cout << "(A/B): ";
   cin >> batchTestQuestion;
+
+  cout << "* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\n\n";
 
   if (batchTestQuestion == 'a' || batchTestQuestion == 'A') {
     cout << "Please input 3 colors in RGB format on the lines below." << endl;
@@ -50,29 +53,45 @@ int main () {
   }
 
   else if (batchTestQuestion == 'b' || batchTestQuestion == 'B') {
-    cout << "For a color batch, please have 3 colors in RGB format per set." << endl;
-    cout << "Each section of the color (R, G, and B) should be separated by a space or a new line." << endl;
-    cout << endl << "Please upload a .txt file or fill in the provided template. (Example.txt)" << endl;
-    cin >> userFile;
-    fstream inputFile(userFile, ios::in);
+    userFile = batchFileGather();
+    ifstream inputFile;
+
+    inputFile.open(userFile, ios::in);
     ofstream resultSetUp ("Results.txt", ios::out);
-    resultSetUp << "Welcome to the Results Page. Here is a log of recent uses";
-    resultSetUp << " and some additional information about your results." << endl; 
-    resultSetUp.close();
-    
+
+    while (!inputFile.is_open() || userFile == "Results.txt") {
+      inputFile.close();
+
+      cout << "That file cannot be found or is invalid. Please check your entry and try again.\n";
+      cout << "Please upload your .txt file here (Example.txt)\nFile: ";
+      cin >> userFile;
+      cout << endl;
+      inputFile.open(userFile, ios::in);
+
+    }
+
     while (!inputFile.eof()) {
       double r;
       double g;
       double b;
-      count++;
+      count = 1;
 
-      inputFile >> r >> g >> b;
-      batchColor = Colors(count,r,g,b);
-      inputFile >> r >> g >> b;
-      batchColor2 = Colors(count,r,g,b);
-      inputFile >> r >> g >> b;
-      batchColor3 = Colors(count,r,g,b);
-      comparison (batchColor, batchColor2, batchColor3, blindType);
+        inputFile >> r >> g >> b;
+        batchColor = Colors(count,r,g,b);
+        inputFile >> r >> g >> b;
+        count++;
+        batchColor2 = Colors(count,r,g,b);
+        inputFile >> r >> g >> b;
+        count++;
+        batchColor3 = Colors(count,r,g,b);
+        comparison (batchColor, batchColor2, batchColor3, blindType);
+
+        if ((r < 0 || r > 255) || (g < 0 || g > 255) || (b < 0 || b > 255)) {
+          cout << "*** WARNING ***\n";
+          cout << "One of your values for this set is outside of the acceptable range. Your results\n";
+          cout << "for this set cannot be guaranteed to be accurate. Please ensure all values\n";
+          cout << "are between 0-255 and try again.\n\n";
+        }
     }
   }
 
@@ -80,9 +99,9 @@ int main () {
     cout << "Invalid entry. Please enter A or B" << endl;
   }
 
-  cout << "Thank you!" << endl << endl;
-
-  cout << "For a backup of the colors you used, please look at the 'Results' file." << endl;
-  cout << "Thank you for using the Color Blindness Palatte Checker!" << endl;
+  cout << "Please reference the Results.txt file for a log of tested colors as well as\n";
+  cout << "additional information and suggestions for your results." << endl;
+  cout << "==================================================================================================\n\n";
+  cout << "Thank you for using the Color Blindness Palette Checker!" << endl;
 
   }

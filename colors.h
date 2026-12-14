@@ -9,17 +9,17 @@ That way you have the conversion happen automatically as soon as you create a co
 class Colors {
   private:
   int id;
-  int red;
-  int green;
-  int blue;
+  double red;
+  double green;
+  double blue;
 
   void lineartoCIE ();
   void conversionCalculations();
   
   public:
-  int userRed;
-  int userGreen;
-  int userBlue;
+  double userRed;
+  double userGreen;
+  double userBlue;
   double colorX;
   double colorY;
 
