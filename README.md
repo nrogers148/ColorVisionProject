@@ -15,6 +15,7 @@ and offers an alternative (when applicable);
 - Fixed typos and clarified instructions
 - Reformatted for readability
 - Changed color log to contain detailed feedback
+- Added CIE 1931 Definition & Explanation to bottom of Read Me
 
 ## Developer
 
@@ -164,3 +165,25 @@ additional information and suggestions for your results.
 
 Thank you for using the Color Blindness Palette Checker!
 ```
+
+## What is CIE 1931?
+Put simpy, CIE 1931 is another way to view colors on a 2D Graph. For a better definition,
+I would consider checking out Colblindor's articles on the matter and how they can be used.
+
+https://www.color-blindness.com/2007/01/18/cie-1931-color-space/
+https://www.color-blindness.com/2007/01/23/confusion-lines-of-the-cie-1931-color-space/
+https://www.color-blindness.com/2009/01/19/colorblind-colors-of-confusion/
+
+Now, their blog is not comprehenisve nor absolute, but they do provide a solid cursory 
+overview of the subject. The first 2 links are a part of a 3 part series of theirs. I find
+third part to not be as useful, so I would recommend sticking with the ones I linked. 
+
+## Where did all the math come from?
+The first part of the math is a fairly simple formula used essentially to normalize
+RGB values. It's sometimes referred to as sRGB or Linear RGB. There's no one place
+I found the formula since it's fairly common, but I did link a couple places that
+it is mentioned.
+
+https://www.w3.org/TR/WCAG21/relative-luminance.html
+
+Once the RGB has been linearized, it can be multiplied through this matrix to convert the color to the CIE 1931 colorspace.
